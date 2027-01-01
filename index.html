@@ -2,106 +2,440 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cek Stok Cadangan OWNR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0077b6" />
+  <title>Stok Cadangan OWNR</title>
   <style>
     :root {
       --primary: #00b4d8;
       --primary-dark: #0077b6;
-      --bg: #f4f8fb;
+      --primary-soft: #e0f7fc;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --success: #059669;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
-    .container { max-width: 900px; margin: 0 auto; }
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-      margin-bottom: 16px;
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-    h1 { margin: 0 0 6px; font-size: 1.4rem; color: var(--primary-dark); }
-    .subtitle { margin: 0 0 16px; font-size: 0.9rem; color: var(--muted); }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
-    select, button {
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 32px;
     }
-    select {
-      flex: 1;
-      min-width: 220px;
-      border: 1px solid var(--border);
-      background: #fff;
-    }
-    button {
-      background: var(--primary);
+
+    /* Header Gradient */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #fff;
-      border: none;
+      padding: 22px 16px 46px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .btn-refresh {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
     }
-    button:hover { background: var(--primary-dark); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .summary {
+
+    .btn-refresh:active {
+      transform: scale(0.96);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: -30px auto 0;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    /* Controls */
+    .label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    select, input[type="search"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.96rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    select:focus, input[type="search"]:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 119, 182, 0.25);
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .dot.ok { background: var(--success); }
+    .dot.err { background: #ef4444; }
+    .dot.loading {
+      background: var(--primary);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* Summary Cards */
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .result-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
     }
+
     .stat {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 10px;
-      padding: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
     }
-    .stat-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    .stat-value { font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #f8fafc; font-weight: 600; }
-    td.num, th.num { text-align: right; white-space: nowrap; }
-    .table-wrap { overflow-x: auto; }
-    .status { font-size: 0.88rem; color: var(--muted); margin-top: 10px; }
+
+    .stat.highlight {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #e0f7fc 0%, #f0f9ff 100%);
+      border-color: #bae6fd;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat.highlight .stat-value {
+      font-size: 1.4rem;
+    }
+
+    /* Search inside results */
+    .filter-box {
+      margin-bottom: 12px;
+    }
+
+    /* Mobile Card List (default) */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .item-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .item-plu {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .item-qty {
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.84rem;
+    }
+
+    .item-unit {
+      color: var(--muted);
+    }
+
+    .item-total {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 0.94rem;
+    }
+
+    /* Desktop Table (hidden on mobile) */
+    .table-wrap {
+      display: none;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Desktop Breakpoint */
+    @media (min-width: 720px) {
+      .controls {
+        flex-direction: row;
+      }
+      .btn-primary {
+        width: auto;
+        min-width: 140px;
+      }
+      .summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .stat.highlight {
+        grid-column: auto;
+      }
+      .item-list {
+        display: none;
+      }
+      .table-wrap {
+        display: block;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <h1>Monitoring Stok Cadangan OWNR</h1>
-      <p class="subtitle">Data langsung dari Google Sheet MONITORING STOK 2027</p>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Stok Cadangan OWNR</h1>
+        <p>Monitoring Stok 2027 • Data Live Google Sheet</p>
+      </div>
+      <button id="refreshBtn" class="btn-refresh" type="button">↻ Refresh</button>
+    </div>
+  </header>
 
+  <main class="container">
+    <section class="card">
+      <label class="label" for="ownerSelect">Pilih Nama OWNR</label>
       <div class="controls">
         <select id="ownerSelect" disabled>
           <option value="">Memuat daftar OWNR...</option>
         </select>
-        <button id="searchBtn" disabled>Cari</button>
+        <button id="searchBtn" class="btn-primary" type="button" disabled>Cari Stok</button>
       </div>
-      <div id="statusText" class="status">Menghubungkan ke Google Sheet...</div>
-    </div>
+      <div class="status-bar">
+        <span id="statusDot" class="dot loading"></span>
+        <span id="statusText">Menghubungkan ke Google Sheet...</span>
+      </div>
+    </section>
 
-    <div id="resultCard" class="card" style="display: none;">
-      <div id="resultTitle" style="font-weight: 700; font-size: 1.05rem;"></div>
-      <div class="summary">
-        <div class="stat">
-          <div class="stat-label">Total Unit Cadangan</div>
-          <div class="stat-value" id="totalQty">0</div>
-        </div>
-        <div class="stat">
+    <section id="resultCard" class="card" style="display: none;">
+      <div class="result-header">
+        <div id="resultTitle" class="result-title">-</div>
+        <span id="resultBadge" class="badge">CADANGAN</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat highlight">
           <div class="stat-label">Total Nilai Rupiah</div>
           <div class="stat-value" id="totalRp">Rp 0</div>
         </div>
         <div class="stat">
-          <div class="stat-label">Jenis Barang (PLU)</div>
-          <div class="stat-value" id="totalJenis">0</div>
+          <div class="stat-label">Total Unit</div>
+          <div class="stat-value" id="totalQty">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Jenis Barang</div>
+          <div class="stat-value" id="totalJenis">0 PLU</div>
         </div>
       </div>
 
-      <div class="table-wrap" style="margin-top: 16px;">
+      <div class="filter-box">
+        <input id="itemSearch" type="search" placeholder="Cari PLU atau nama barang..." />
+      </div>
+
+      <!-- Tampilan Kartu untuk HP -->
+      <div id="itemList" class="item-list"></div>
+
+      <!-- Tampilan Tabel untuk Desktop -->
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -115,23 +449,40 @@
           <tbody id="tableBody"></tbody>
         </table>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyyC5QxhZ20LTiKGfKnyvls5qLdov-EAdfGybYQqP0fnChA9ELVpqvjFdoGlEPeCv0B6w/exec";
     let allItems = [];
+    let currentOwnerItems = [];
 
     const ownerSelect = document.getElementById("ownerSelect");
     const searchBtn = document.getElementById("searchBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const statusDot = document.getElementById("statusDot");
     const statusText = document.getElementById("statusText");
     const resultCard = document.getElementById("resultCard");
+    const itemSearch = document.getElementById("itemSearch");
+    const itemList = document.getElementById("itemList");
+    const tableBody = document.getElementById("tableBody");
 
     const formatRp = (num) => "Rp " + Math.round(Number(num || 0)).toLocaleString("id-ID");
 
-    async function loadData() {
+    function setStatus(type, text) {
+      statusDot.className = "dot " + type;
+      statusText.textContent = text;
+    }
+
+    async function loadData(keepSelection = false) {
+      const prevOwner = ownerSelect.value;
+      ownerSelect.disabled = true;
+      searchBtn.disabled = true;
+      refreshBtn.disabled = true;
+      setStatus("loading", "Memuat data dari Google Sheet...");
+
       try {
-        const res = await fetch(API_URL);
+        const res = await fetch(API_URL + "?t=" + Date.now());
         const data = await res.json();
         allItems = data.items || [];
 
@@ -145,10 +496,67 @@
 
         ownerSelect.disabled = false;
         searchBtn.disabled = false;
-        statusText.textContent = `Berhasil memuat ${data.owners.length} OWNR dari Google Sheet.`;
+        refreshBtn.disabled = false;
+        setStatus("ok", `Terhubung • ${(data.owners || []).length} OWNR siap dicek`);
+
+        if (keepSelection && prevOwner && (data.owners || []).includes(prevOwner)) {
+          ownerSelect.value = prevOwner;
+          showOwnerData();
+        }
       } catch (err) {
-        statusText.textContent = "Gagal mengambil data. Pastikan URL Apps Script benar & akses disetel ke Anyone.";
+        refreshBtn.disabled = false;
+        setStatus("err", "Gagal memuat data. Periksa koneksi atau akses Web App (Anyone).");
       }
+    }
+
+    function renderItems(items) {
+      let sumQty = 0;
+      let sumRp = 0;
+      itemList.innerHTML = "";
+      tableBody.innerHTML = "";
+
+      if (items.length === 0) {
+        itemList.innerHTML = '<div class="empty">Barang tidak ditemukan.</div>';
+        tableBody.innerHTML = '<tr><td colspan="5" class="empty">Barang tidak ditemukan.</td></tr>';
+      } else {
+        items.forEach(item => {
+          sumQty += Number(item.qty || 0);
+          sumRp += Number(item.totalRp || 0);
+
+          // Kartu HP
+          const card = document.createElement("div");
+          card.className = "item-card";
+          card.innerHTML = `
+            <div class="item-top">
+              <div>
+                <div class="item-name">${item.deskripsi}</div>
+                <span class="item-plu">PLU: ${item.plu}</span>
+              </div>
+              <div class="item-qty">${Number(item.qty).toLocaleString("id-ID")} pcs</div>
+            </div>
+            <div class="item-bottom">
+              <span class="item-unit">@ ${formatRp(item.hargaSatuan)}</span>
+              <span class="item-total">${formatRp(item.totalRp)}</span>
+            </div>
+          `;
+          itemList.appendChild(card);
+
+          // Baris Tabel Desktop
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${item.plu}</td>
+            <td>${item.deskripsi}</td>
+            <td class="num">${Number(item.qty).toLocaleString("id-ID")}</td>
+            <td class="num">${formatRp(item.hargaSatuan)}</td>
+            <td class="num">${formatRp(item.totalRp)}</td>
+          `;
+          tableBody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("totalQty").textContent = sumQty.toLocaleString("id-ID") + " Unit";
+      document.getElementById("totalRp").textContent = formatRp(sumRp);
+      document.getElementById("totalJenis").textContent = items.length + " PLU";
     }
 
     function showOwnerData() {
@@ -158,35 +566,30 @@
         return;
       }
 
-      const items = allItems.filter(i => i.owner === owner);
-      let sumQty = 0;
-      let sumRp = 0;
-
-      const tbody = document.getElementById("tableBody");
-      tbody.innerHTML = "";
-
-      items.forEach(item => {
-        sumQty += item.qty;
-        sumRp += item.totalRp;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${item.plu}</td>
-          <td>${item.deskripsi}</td>
-          <td class="num">${item.qty.toLocaleString("id-ID")}</td>
-          <td class="num">${formatRp(item.hargaSatuan)}</td>
-          <td class="num">${formatRp(item.totalRp)}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      document.getElementById("resultTitle").textContent = `Rincian Stok Cadangan: ${owner}`;
-      document.getElementById("totalQty").textContent = sumQty.toLocaleString("id-ID") + " Unit";
-      document.getElementById("totalRp").textContent = formatRp(sumRp);
-      document.getElementById("totalJenis").textContent = items.length;
+      currentOwnerItems = allItems.filter(i => i.owner === owner);
+      document.getElementById("resultTitle").textContent = owner;
+      itemSearch.value = "";
+      renderItems(currentOwnerItems);
       resultCard.style.display = "block";
+      resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     searchBtn.addEventListener("click", showOwnerData);
+    refreshBtn.addEventListener("click", () => loadData(true));
+
+    itemSearch.addEventListener("input", () => {
+      const q = itemSearch.value.trim().toLowerCase();
+      if (!q) {
+        renderItems(currentOwnerItems);
+        return;
+      }
+      const filtered = currentOwnerItems.filter(i =>
+        String(i.plu).toLowerCase().includes(q) ||
+        String(i.deskripsi).toLowerCase().includes(q)
+      );
+      renderItems(filtered);
+    });
+
     loadData();
   </script>
 </body>
