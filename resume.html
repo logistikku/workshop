@@ -356,6 +356,17 @@
 
     const formatRp = (n) => "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
 
+    function formatRpShort(n) {
+      const val = Math.round(Number(n || 0));
+      if (val >= 1000000) {
+        return "Rp " + (val / 1000000).toFixed(val % 1000000 === 0 ? 0 : 1).replace(".", ",") + "jt";
+      }
+      if (val >= 100000) {
+        return "Rp " + Math.round(val / 1000) + "rb";
+      }
+      return "Rp " + val.toLocaleString("id-ID");
+    }
+
     function applyTheme(type) {
       const isMasuk = type === "masuk";
       document.body.classList.toggle("mode-masuk", isMasuk);
@@ -403,9 +414,9 @@
       }
       const strokeColor = isMasuk ? "#047857" : "#c2410c";
       const fillColor = isMasuk ? "rgba(16,185,129,0.14)" : "rgba(234,88,12,0.14)";
-      const w = Math.max(320, daily.length * 46);
-      const h = 175;
-      const padL = 16, padR = 16, padT = 22, padB = 34;
+      const w = Math.max(320, daily.length * 64);
+      const h = 205;
+      const padL = 32, padR = 32, padT = 34, padB = 34;
       const maxVal = Math.max(...daily.map(d => d.totalRp), 1);
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
@@ -421,7 +432,10 @@
       const areaPath = `${linePath} L ${pts[pts.length - 1].x} ${padT + plotH} L ${pts[0].x} ${padT + plotH} Z`;
 
       const dots = pts.map(p => `
-        <circle cx="${p.x}" cy="${p.y}" r="4" fill="#fff" stroke="${strokeColor}" stroke-width="2.5"></circle>
+        <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${strokeColor}">${formatRpShort(p.val)}</text>
+        <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#fff" stroke="${strokeColor}" stroke-width="2.5">
+          <title>${p.label}: ${formatRp(p.val)}</title>
+        </circle>
         <text x="${p.x}" y="${h - 12}" text-anchor="middle" font-size="10" fill="#64748b">${p.label}</text>
       `).join("");
 
