@@ -83,18 +83,8 @@
       to { transform: rotate(360deg); }
     }
 
-    .loading-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .loading-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .loading-title { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .loading-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
 
     /* Header Gradient */
     .hero {
@@ -114,18 +104,8 @@
       gap: 12px;
     }
 
-    .hero h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      margin: 4px 0 0;
-      font-size: 0.85rem;
-      opacity: 0.9;
-    }
+    .hero h1 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
 
     .btn-refresh {
       background: rgba(255, 255, 255, 0.2);
@@ -142,11 +122,7 @@
 
     .btn-refresh:active { transform: scale(0.96); }
 
-    .container {
-      max-width: 920px;
-      margin: -30px auto 0;
-      padding: 0 14px;
-    }
+    .container { max-width: 920px; margin: -30px auto 0; padding: 0 14px; }
 
     .card {
       background: var(--card);
@@ -166,11 +142,7 @@
       margin-bottom: 8px;
     }
 
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .controls { display: flex; flex-direction: column; gap: 10px; }
 
     select, input[type="search"] {
       width: 100%;
@@ -184,10 +156,7 @@
       transition: border-color 0.2s, background 0.2s;
     }
 
-    select:focus, input[type="search"]:focus {
-      border-color: var(--primary);
-      background: #fff;
-    }
+    select:focus, input[type="search"]:focus { border-color: var(--primary); background: #fff; }
 
     .btn-primary {
       width: 100%;
@@ -206,46 +175,38 @@
     .btn-primary:active { transform: scale(0.98); }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
 
-    .status-bar {
+    /* ===== TOMBOL DOWNLOAD STRUK JPG ===== */
+    .btn-download {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--success);
+      background: #ecfdf5;
+      color: var(--success);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 10px;
+      transition: background 0.2s, transform 0.1s;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #cbd5e1;
-      flex-shrink: 0;
-    }
+    .btn-download:hover { background: #d1fae5; }
+    .btn-download:active { transform: scale(0.98); }
 
+    .status-bar { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; flex-shrink: 0; }
     .dot.ok { background: var(--success); }
     .dot.err { background: #ef4444; }
     .dot.loading { background: var(--primary); animation: pulse 1s infinite; }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-    .result-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-
-    .result-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
+    .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .result-title { font-size: 1.05rem; font-weight: 800; color: var(--text); }
     .badge {
       background: var(--primary-soft);
       color: var(--primary-dark);
@@ -256,56 +217,23 @@
       white-space: nowrap;
     }
 
-    .hint-text {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin: -4px 0 12px;
-    }
+    .hint-text { font-size: 0.78rem; color: var(--muted); margin: -4px 0 12px; }
 
-    .summary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .stat.highlight {
       grid-column: 1 / -1;
       background: linear-gradient(135deg, #e0f7fc 0%, #f0f9ff 100%);
       border-color: #bae6fd;
     }
-
-    .stat-label {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .stat-value {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
+    .stat-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .stat-value { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
     .stat.highlight .stat-value { font-size: 1.4rem; }
 
     .filter-box { margin-bottom: 12px; }
 
     /* Mobile Card List */
-    .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
     .item-card {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -314,178 +242,40 @@
       cursor: pointer;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-
-    .item-card.open {
-      border-color: var(--primary);
-      box-shadow: 0 2px 10px rgba(0, 180, 216, 0.14);
-    }
-
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .item-name {
-      font-size: 0.92rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--text);
-    }
-
-    .item-plu {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
-    .item-qty {
-      background: var(--primary-dark);
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    .item-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      font-size: 0.84rem;
-    }
-
+    .item-card.open { border-color: var(--primary); box-shadow: 0 2px 10px rgba(0, 180, 216, 0.14); }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .item-name { font-size: 0.92rem; font-weight: 700; line-height: 1.35; color: var(--text); }
+    .item-plu { display: inline-block; margin-top: 4px; font-size: 0.74rem; font-weight: 600; color: var(--muted); background: #f1f5f9; padding: 2px 7px; border-radius: 6px; }
+    .item-qty { background: var(--primary-dark); color: #fff; font-size: 0.85rem; font-weight: 800; padding: 5px 10px; border-radius: 8px; white-space: nowrap; }
+    .item-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.84rem; }
     .item-unit { color: var(--muted); }
-
-    .item-total {
-      font-weight: 800;
-      color: var(--primary-dark);
-      font-size: 0.94rem;
-    }
-
-    .item-toggle-hint {
-      font-size: 0.74rem;
-      color: var(--primary-dark);
-      font-weight: 600;
-      margin-top: 6px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .item-total { font-weight: 800; color: var(--primary-dark); font-size: 0.94rem; }
+    .item-toggle-hint { font-size: 0.74rem; color: var(--primary-dark); font-weight: 600; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
 
     /* Expandable Tanggal ST Panel */
-    .date-panel {
-      display: none;
-      margin-top: 10px;
-      padding: 10px;
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 10px;
-    }
-
+    .date-panel { display: none; margin-top: 10px; padding: 10px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; }
     .item-card.open .date-panel { display: block; }
-
-    .date-panel-title {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 6px;
-    }
-
-    .date-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .date-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      padding: 5px 8px;
-      background: #fff;
-      border-radius: 8px;
-      border: 1px solid #e0f2fe;
-    }
-
-    .date-qty {
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
+    .date-panel-title { font-size: 0.75rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px; }
+    .date-list { display: flex; flex-direction: column; gap: 5px; }
+    .date-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; padding: 5px 8px; background: #fff; border-radius: 8px; border: 1px solid #e0f2fe; }
+    .date-qty { font-weight: 700; color: var(--primary-dark); }
 
     /* Desktop Table */
     .table-wrap { display: none; overflow-x: auto; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      padding: 11px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: var(--muted);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
     td.num, th.num { text-align: right; white-space: nowrap; }
-
     tr.data-row { cursor: pointer; transition: background 0.15s; }
     tr.data-row:hover { background: #f8fafc; }
     tr.data-row.open { background: #f0f9ff; }
-
     tr.detail-row { display: none; background: #f0f9ff; }
     tr.detail-row.open { display: table-row; }
-
-    .detail-box {
-      padding: 10px 12px;
-      border-left: 3px solid var(--primary);
-    }
-
-    .detail-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .chip {
-      background: #fff;
-      border: 1px solid #bae6fd;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.82rem;
-    }
-
+    .detail-box { padding: 10px 12px; border-left: 3px solid var(--primary); }
+    .detail-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .chip { background: #fff; border: 1px solid #bae6fd; border-radius: 8px; padding: 5px 10px; font-size: 0.82rem; }
     .chip strong { color: var(--primary-dark); }
-
-    .empty {
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    .empty { text-align: center; padding: 24px 12px; color: var(--muted); font-size: 0.9rem; }
 
     @media (min-width: 720px) {
       .controls { flex-direction: row; }
@@ -553,6 +343,11 @@
         </div>
       </div>
 
+      <!-- TOMBOL DOWNLOAD STRUK JPG -->
+      <button id="downloadStrukBtn" class="btn-download" type="button">
+        <span>Download Struk Stok Saat Ini (JPG)</span>
+      </button>
+
       <div class="filter-box">
         <input id="itemSearch" type="search" placeholder="Cari PLU atau nama barang..." />
       </div>
@@ -583,11 +378,13 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbyyC5QxhZ20LTiKGfKnyvls5qLdov-EAdfGybYQqP0fnChA9ELVpqvjFdoGlEPeCv0B6w/exec";
     let allItems = [];
     let currentOwnerItems = [];
+    let currentOwnerName = "";
 
     const loadingOverlay = document.getElementById("loadingOverlay");
     const ownerSelect = document.getElementById("ownerSelect");
     const searchBtn = document.getElementById("searchBtn");
     const refreshBtn = document.getElementById("refreshBtn");
+    const downloadStrukBtn = document.getElementById("downloadStrukBtn");
     const statusDot = document.getElementById("statusDot");
     const statusText = document.getElementById("statusText");
     const resultCard = document.getElementById("resultCard");
@@ -679,7 +476,6 @@
           sumQty += Number(item.qty || 0);
           sumRp += Number(item.totalRp || 0);
 
-          // ===== KARTU HP (klik untuk expand Tanggal ST) =====
           const card = document.createElement("div");
           card.className = "item-card";
           card.innerHTML = `
@@ -708,7 +504,6 @@
           });
           itemList.appendChild(card);
 
-          // ===== BARIS TABEL DESKTOP (klik untuk expand Tanggal ST) =====
           const tr = document.createElement("tr");
           tr.className = "data-row";
           tr.innerHTML = `
@@ -752,6 +547,7 @@
         return;
       }
 
+      currentOwnerName = owner;
       currentOwnerItems = allItems.filter(i => i.owner === owner);
       document.getElementById("resultTitle").textContent = owner;
       itemSearch.value = "";
@@ -760,8 +556,190 @@
       resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    // ===== FUNGSI DOWNLOAD STRUK JPG (HTML5 CANVAS, ZERO-DEPENDENCY) =====
+    function wrapText(ctx, text, maxWidth) {
+      const words = String(text || "").split(" ");
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? line + " " + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function downloadStrukJPG() {
+      if (!currentOwnerName || currentOwnerItems.length === 0) {
+        alert("Tidak ada data stok untuk diunduh.");
+        return;
+      }
+
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const tglStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+      const jamStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const fileStamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
+
+      const width = 620;
+      const padX = 36;
+      const contentW = width - padX * 2;
+
+      // Hitung tinggi dinamis canvas
+      const tempCanvas = document.createElement("canvas");
+      const tctx = tempCanvas.getContext("2d");
+      tctx.font = "bold 19px 'Courier New', Courier, monospace";
+
+      let itemsHeight = 0;
+      const prepared = currentOwnerItems.map(item => {
+        const nameLines = wrapText(tctx, item.deskripsi, contentW);
+        const h = nameLines.length * 24 + 34;
+        itemsHeight += h;
+        return { ...item, nameLines };
+      });
+
+      const height = 270 + itemsHeight + 175;
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      // Latar belakang putih bersih ala struk
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      // Strip aksen atas
+      ctx.fillStyle = "#0077b6";
+      ctx.fillRect(0, 0, width, 12);
+
+      let y = 52;
+
+      // Header Struk
+      ctx.fillStyle = "#0f172a";
+      ctx.textAlign = "center";
+      ctx.font = "bold 26px 'Courier New', Courier, monospace";
+      ctx.fillText("STRUK STOK CADANGAN", width / 2, y);
+      y += 28;
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "16px 'Courier New', Courier, monospace";
+      ctx.fillText("MONITORING STOK 2027", width / 2, y);
+      y += 30;
+
+      // Garis putus-putus
+      const drawDivider = (ypos) => {
+        ctx.save();
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.moveTo(padX, ypos);
+        ctx.lineTo(width - padX, ypos);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      drawDivider(y);
+      y += 30;
+
+      // Metadata OWNR, Tanggal & Jam Download
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 18px 'Courier New', Courier, monospace";
+      ctx.fillText("OWNR    : " + currentOwnerName, padX, y);
+      y += 26;
+      ctx.font = "17px 'Courier New', Courier, monospace";
+      ctx.fillStyle = "#334155";
+      ctx.fillText("STATUS  : CADANGAN", padX, y);
+      y += 26;
+      ctx.fillText(`TANGGAL : ${tglStr}`, padX, y);
+      y += 26;
+      ctx.fillText(`JAM     : ${jamStr} WIB`, padX, y);
+      y += 24;
+
+      drawDivider(y);
+      y += 26;
+
+      // Daftar Barang
+      let totalQty = 0;
+      let totalRp = 0;
+
+      prepared.forEach(item => {
+        totalQty += Number(item.qty || 0);
+        totalRp += Number(item.totalRp || 0);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 18px 'Courier New', Courier, monospace";
+        item.nameLines.forEach(line => {
+          ctx.fillText(line, padX, y);
+          y += 24;
+        });
+
+        ctx.font = "16px 'Courier New', Courier, monospace";
+        ctx.fillStyle = "#475569";
+        ctx.fillText(`PLU ${item.plu}  |  ${item.qty} x ${formatRp(item.hargaSatuan)}`, padX, y);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 16px 'Courier New', Courier, monospace";
+        ctx.fillText(formatRp(item.totalRp), width - padX, y);
+        y += 32;
+      });
+
+      drawDivider(y);
+      y += 30;
+
+      // Ringkasan Total
+      ctx.font = "17px 'Courier New', Courier, monospace";
+      ctx.fillStyle = "#334155";
+      ctx.textAlign = "left";
+      ctx.fillText("TOTAL JENIS (PLU)", padX, y);
+      ctx.textAlign = "right";
+      ctx.fillText(`${prepared.length} PLU`, width - padX, y);
+      y += 28;
+
+      ctx.textAlign = "left";
+      ctx.fillText("TOTAL UNIT", padX, y);
+      ctx.textAlign = "right";
+      ctx.fillText(`${totalQty.toLocaleString("id-ID")} Unit`, width - padX, y);
+      y += 34;
+
+      ctx.font = "bold 22px 'Courier New', Courier, monospace";
+      ctx.fillStyle = "#0077b6";
+      ctx.textAlign = "left";
+      ctx.fillText("TOTAL RP", padX, y);
+      ctx.textAlign = "right";
+      ctx.fillText(formatRp(totalRp), width - padX, y);
+      y += 26;
+
+      drawDivider(y);
+      y += 30;
+
+      // Footer
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "14px 'Courier New', Courier, monospace";
+      ctx.fillText("Data diambil langsung dari Google Sheet", width / 2, y);
+      y += 20;
+      ctx.fillText("Simpan struk ini sebagai bukti stok saat download.", width / 2, y);
+
+      // Export ke JPG & Trigger Download
+      const safeOwner = currentOwnerName.replace(/[^a-zA-Z0-9_-]/g, "_");
+      const link = document.createElement("a");
+      link.download = `Struk_Stok_${safeOwner}_${fileStamp}.jpg`;
+      link.href = canvas.toDataURL("image/jpeg", 0.92);
+      link.click();
+    }
+
     searchBtn.addEventListener("click", showOwnerData);
     refreshBtn.addEventListener("click", () => loadData(true));
+    downloadStrukBtn.addEventListener("click", downloadStrukJPG);
 
     itemSearch.addEventListener("input", () => {
       const q = itemSearch.value.trim().toLowerCase();
