@@ -127,7 +127,7 @@
     const statusText = document.getElementById("statusText");
     const resultCard = document.getElementById("resultCard");
 
-    const formatRp = (num) => "Rp " + Number(num || 0).toLocaleString("id-ID");
+    const formatRp = (num) => "Rp " + Math.round(Number(num || 0)).toLocaleString("id-ID");
 
     async function loadData() {
       try {
