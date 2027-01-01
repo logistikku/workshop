@@ -107,7 +107,7 @@
     .hero h1 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
     .hero p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
 
-    .btn-refresh {
+    .btn-sheet {
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #fff;
@@ -115,12 +115,15 @@
       border-radius: 10px;
       font-size: 0.8rem;
       font-weight: 600;
-      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       white-space: nowrap;
       backdrop-filter: blur(4px);
     }
 
-    .btn-refresh:active { transform: scale(0.96); }
+    .btn-sheet:active { transform: scale(0.96); }
 
     .container { max-width: 920px; margin: -30px auto 0; padding: 0 14px; }
 
@@ -303,7 +306,7 @@
         <h1>Stok Cadangan OWNR</h1>
         <p>Monitoring Stok 2027 • Data Live Google Sheet</p>
       </div>
-      <button id="refreshBtn" class="btn-refresh" type="button">↻ Refresh</button>
+      <a class="btn-sheet" href="https://docs.google.com/spreadsheets/d/1El5SxC2662wFL0OqMY19QIrG7p8a6bo8RnQloeUnUvQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a>
     </div>
   </header>
 
@@ -383,7 +386,6 @@
     const loadingOverlay = document.getElementById("loadingOverlay");
     const ownerSelect = document.getElementById("ownerSelect");
     const searchBtn = document.getElementById("searchBtn");
-    const refreshBtn = document.getElementById("refreshBtn");
     const downloadStrukBtn = document.getElementById("downloadStrukBtn");
     const statusDot = document.getElementById("statusDot");
     const statusText = document.getElementById("statusText");
@@ -407,7 +409,6 @@
       const prevOwner = ownerSelect.value;
       ownerSelect.disabled = true;
       searchBtn.disabled = true;
-      refreshBtn.disabled = true;
       showLoading(true);
       setStatus("loading", "Memuat data dari Google Sheet...");
 
@@ -426,7 +427,6 @@
 
         ownerSelect.disabled = false;
         searchBtn.disabled = false;
-        refreshBtn.disabled = false;
         setStatus("ok", `Terhubung • ${(data.owners || []).length} OWNR siap dicek`);
 
         if (keepSelection && prevOwner && (data.owners || []).includes(prevOwner)) {
@@ -434,7 +434,6 @@
           showOwnerData();
         }
       } catch (err) {
-        refreshBtn.disabled = false;
         setStatus("err", "Gagal memuat data. Periksa koneksi atau akses Web App (Anyone).");
       } finally {
         showLoading(false);
@@ -590,7 +589,6 @@
       const padX = 36;
       const contentW = width - padX * 2;
 
-      // Hitung tinggi dinamis canvas
       const tempCanvas = document.createElement("canvas");
       const tctx = tempCanvas.getContext("2d");
       tctx.font = "bold 19px 'Courier New', Courier, monospace";
@@ -609,17 +607,14 @@
       canvas.height = height;
       const ctx = canvas.getContext("2d");
 
-      // Latar belakang putih bersih ala struk
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, width, height);
 
-      // Strip aksen atas
       ctx.fillStyle = "#0077b6";
       ctx.fillRect(0, 0, width, 12);
 
       let y = 52;
 
-      // Header Struk
       ctx.fillStyle = "#0f172a";
       ctx.textAlign = "center";
       ctx.font = "bold 26px 'Courier New', Courier, monospace";
@@ -631,7 +626,6 @@
       ctx.fillText("MONITORING STOK 2027", width / 2, y);
       y += 30;
 
-      // Garis putus-putus
       const drawDivider = (ypos) => {
         ctx.save();
         ctx.strokeStyle = "#94a3b8";
@@ -647,7 +641,6 @@
       drawDivider(y);
       y += 30;
 
-      // Metadata OWNR, Tanggal & Jam Download
       ctx.textAlign = "left";
       ctx.fillStyle = "#0f172a";
       ctx.font = "bold 18px 'Courier New', Courier, monospace";
@@ -665,7 +658,6 @@
       drawDivider(y);
       y += 26;
 
-      // Daftar Barang
       let totalQty = 0;
       let totalRp = 0;
 
@@ -695,7 +687,6 @@
       drawDivider(y);
       y += 30;
 
-      // Ringkasan Total
       ctx.font = "17px 'Courier New', Courier, monospace";
       ctx.fillStyle = "#334155";
       ctx.textAlign = "left";
@@ -721,7 +712,6 @@
       drawDivider(y);
       y += 30;
 
-      // Footer
       ctx.textAlign = "center";
       ctx.fillStyle = "#64748b";
       ctx.font = "14px 'Courier New', Courier, monospace";
@@ -729,7 +719,6 @@
       y += 20;
       ctx.fillText("Simpan struk ini sebagai bukti stok saat download.", width / 2, y);
 
-      // Export ke JPG & Trigger Download
       const safeOwner = currentOwnerName.replace(/[^a-zA-Z0-9_-]/g, "_");
       const link = document.createElement("a");
       link.download = `Struk_Stok_${safeOwner}_${fileStamp}.jpg`;
@@ -738,7 +727,6 @@
     }
 
     searchBtn.addEventListener("click", showOwnerData);
-    refreshBtn.addEventListener("click", () => loadData(true));
     downloadStrukBtn.addEventListener("click", downloadStrukJPG);
 
     itemSearch.addEventListener("input", () => {
