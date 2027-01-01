@@ -1,1 +1,193 @@
-HALOOO
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Stok Cadangan OWNR</title>
+  <style>
+    :root {
+      --primary: #00b4d8;
+      --primary-dark: #0077b6;
+      --bg: #f4f8fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
+    .container { max-width: 900px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; color: var(--primary-dark); }
+    .subtitle { margin: 0 0 16px; font-size: 0.9rem; color: var(--muted); }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    select, button {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    select {
+      flex: 1;
+      min-width: 220px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-dark); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 600; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
+    .status { font-size: 0.88rem; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Monitoring Stok Cadangan OWNR</h1>
+      <p class="subtitle">Data langsung dari Google Sheet MONITORING STOK 2027</p>
+
+      <div class="controls">
+        <select id="ownerSelect" disabled>
+          <option value="">Memuat daftar OWNR...</option>
+        </select>
+        <button id="searchBtn" disabled>Cari</button>
+      </div>
+      <div id="statusText" class="status">Menghubungkan ke Google Sheet...</div>
+    </div>
+
+    <div id="resultCard" class="card" style="display: none;">
+      <div id="resultTitle" style="font-weight: 700; font-size: 1.05rem;"></div>
+      <div class="summary">
+        <div class="stat">
+          <div class="stat-label">Total Unit Cadangan</div>
+          <div class="stat-value" id="totalQty">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Total Nilai Rupiah</div>
+          <div class="stat-value" id="totalRp">Rp 0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Jenis Barang (PLU)</div>
+          <div class="stat-value" id="totalJenis">0</div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 16px;">
+        <table>
+          <thead>
+            <tr>
+              <th>PLU</th>
+              <th>Deskripsi</th>
+              <th class="num">Qty</th>
+              <th class="num">Harga Satuan</th>
+              <th class="num">Total Rp</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbyyC5QxhZ20LTiKGfKnyvls5qLdov-EAdfGybYQqP0fnChA9ELVpqvjFdoGlEPeCv0B6w/exec";
+    let allItems = [];
+
+    const ownerSelect = document.getElementById("ownerSelect");
+    const searchBtn = document.getElementById("searchBtn");
+    const statusText = document.getElementById("statusText");
+    const resultCard = document.getElementById("resultCard");
+
+    const formatRp = (num) => "Rp " + Number(num || 0).toLocaleString("id-ID");
+
+    async function loadData() {
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        allItems = data.items || [];
+
+        ownerSelect.innerHTML = '<option value="">-- Pilih Nama OWNR --</option>';
+        (data.owners || []).forEach(name => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          ownerSelect.appendChild(opt);
+        });
+
+        ownerSelect.disabled = false;
+        searchBtn.disabled = false;
+        statusText.textContent = `Berhasil memuat ${data.owners.length} OWNR dari Google Sheet.`;
+      } catch (err) {
+        statusText.textContent = "Gagal mengambil data. Pastikan URL Apps Script benar & akses disetel ke Anyone.";
+      }
+    }
+
+    function showOwnerData() {
+      const owner = ownerSelect.value;
+      if (!owner) {
+        alert("Silakan pilih nama OWNR terlebih dahulu.");
+        return;
+      }
+
+      const items = allItems.filter(i => i.owner === owner);
+      let sumQty = 0;
+      let sumRp = 0;
+
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+
+      items.forEach(item => {
+        sumQty += item.qty;
+        sumRp += item.totalRp;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.plu}</td>
+          <td>${item.deskripsi}</td>
+          <td class="num">${item.qty.toLocaleString("id-ID")}</td>
+          <td class="num">${formatRp(item.hargaSatuan)}</td>
+          <td class="num">${formatRp(item.totalRp)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("resultTitle").textContent = `Rincian Stok Cadangan: ${owner}`;
+      document.getElementById("totalQty").textContent = sumQty.toLocaleString("id-ID") + " Unit";
+      document.getElementById("totalRp").textContent = formatRp(sumRp);
+      document.getElementById("totalJenis").textContent = items.length;
+      resultCard.style.display = "block";
+    }
+
+    searchBtn.addEventListener("click", showOwnerData);
+    loadData();
+  </script>
+</body>
+</html>
