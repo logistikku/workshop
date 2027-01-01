@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#c2410c" id="themeColorMeta" />
+  <title>Resume Monitoring Stok 2027</title>
+  <style>
+    :root {
+      --accent: #c2410c;
+      --accent-light: #ea580c;
+      --accent-soft: #fff7ed;
+      --accent-border: #fed7aa;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    body.mode-masuk {
+      --accent: #047857;
+      --accent-light: #10b981;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 36px;
+      transition: background 0.25s ease;
+    }
+
+    /* Loading Overlay Blur */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .loading-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loading-box {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      padding: 26px 30px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+      max-width: 280px;
+      width: 100%;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--accent);
+      border-right-color: var(--accent-light);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-title { font-size: 0.98rem; font-weight: 800; margin-bottom: 4px; }
+    .loading-desc { font-size: 0.8rem; color: var(--muted); }
+
+    /* Header Gradient */
+    .hero {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      color: #fff;
+      padding: 20px 16px 46px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      transition: background 0.3s ease;
+    }
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .hero h1 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { margin: 4px 0 0; font-size: 0.84rem; opacity: 0.92; }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+    }
+
+    .container { max-width: 920px; margin: -30px auto 0; padding: 0 14px; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    input[type="date"], select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.94rem;
+      color: var(--text);
+      outline: none;
+    }
+    input[type="date"]:focus, select:focus { border-color: var(--accent); background: #fff; }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      color: #fff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* KPI Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat.highlight {
+      grid-column: 1 / -1;
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .stat-value { font-size: 1.18rem; font-weight: 800; color: var(--accent); }
+    .stat.highlight .stat-value { font-size: 1.42rem; }
+
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    /* Charts */
+    .bar-list { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .bar-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8rem; }
+    .bar-name { font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-val { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .bar-track { height: 10px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 999px; }
+
+    .line-chart-wrap { width: 100%; overflow-x: auto; }
+    svg.line-chart { width: 100%; min-width: 280px; height: auto; display: block; }
+
+    /* Item Cards */
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .item-card {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .item-name { font-size: 0.9rem; font-weight: 700; line-height: 1.35; color: var(--text); }
+    .item-plu {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #fff;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .item-qty {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--accent-border);
+      font-size: 0.84rem;
+    }
+    .item-unit { color: var(--muted); }
+    .item-total { font-weight: 800; color: var(--accent); font-size: 0.94rem; }
+
+    .empty {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 720px) {
+      .summary-grid { grid-template-columns: repeat(3, 1fr); }
+      .stat.highlight { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div class="loading-title">Memuat Resume...</div>
+      <div class="loading-desc">Sedang menghitung data dari Google Sheet.</div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1 id="heroTitle">Resume Barang Keluar</h1>
+        <p id="heroSub">Monitoring Stok 2027 • Data Live</p>
+      </div>
+      <a class="btn-back" href="index.html">← Stok OWNR</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="date-grid">
+        <div>
+          <label class="label" for="startDate">Dari Tanggal</label>
+          <input type="date" id="startDate" value="2027-01-01" />
+        </div>
+        <div>
+          <label class="label" for="endDate">Sampai Tanggal</label>
+          <input type="date" id="endDate" value="2027-01-31" />
+        </div>
+      </div>
+      <label class="label" for="resumeType">Pilih Resume</label>
+      <select id="resumeType">
+        <option value="keluar">Resume Barang Keluar</option>
+        <option value="masuk">Resume Barang Masuk</option>
+      </select>
+      <button id="showBtn" class="btn-primary" type="button">Tampilkan Resume</button>
+    </section>
+
+    <section id="resultArea" style="display: none;">
+      <div class="card" style="padding-bottom: 4px;">
+        <div class="summary-grid">
+          <div class="stat highlight">
+            <div class="stat-label" id="lblTotalRp">Total Biaya Pengeluaran</div>
+            <div class="stat-value" id="valTotalRp">Rp 0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label" id="lblTotalQty">Total QTY Keluar</div>
+            <div class="stat-value" id="valTotalQty">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total Jenis (PLU)</div>
+            <div class="stat-value" id="valTotalPlu">0 PLU</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grafik 1: Nilai per Barang -->
+      <div class="card">
+        <h2 class="section-title" id="chart1Title">Grafik Biaya Pengeluaran per Barang</h2>
+        <div id="barChart" class="bar-list"></div>
+      </div>
+
+      <!-- Grafik 2: Tren Harian -->
+      <div class="card">
+        <h2 class="section-title" id="chart2Title">Grafik Tren Pengeluaran per Tanggal</h2>
+        <div class="line-chart-wrap" id="lineChartWrap"></div>
+      </div>
+
+      <!-- Daftar Barang (hanya yang > 0) -->
+      <div class="card">
+        <h2 class="section-title" id="listTitle">Rincian Barang Keluar</h2>
+        <div id="itemList" class="item-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbyyC5QxhZ20LTiKGfKnyvls5qLdov-EAdfGybYQqP0fnChA9ELVpqvjFdoGlEPeCv0B6w/exec";
+
+    const startDate = document.getElementById("startDate");
+    const endDate = document.getElementById("endDate");
+    const resumeType = document.getElementById("resumeType");
+    const showBtn = document.getElementById("showBtn");
+    const loadingOverlay = document.getElementById("loadingOverlay");
+    const resultArea = document.getElementById("resultArea");
+
+    const formatRp = (n) => "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
+
+    function applyTheme(type) {
+      const isMasuk = type === "masuk";
+      document.body.classList.toggle("mode-masuk", isMasuk);
+      document.getElementById("themeColorMeta").setAttribute("content", isMasuk ? "#047857" : "#c2410c");
+      document.getElementById("heroTitle").textContent = isMasuk ? "Resume Barang Masuk" : "Resume Barang Keluar";
+      document.getElementById("lblTotalRp").textContent = isMasuk ? "Total Nilai Pemasukan" : "Total Biaya Pengeluaran";
+      document.getElementById("lblTotalQty").textContent = isMasuk ? "Total QTY Masuk" : "Total QTY Keluar";
+      document.getElementById("chart1Title").textContent = isMasuk
+        ? "Grafik Nilai Pemasukan per Barang"
+        : "Grafik Biaya Pengeluaran per Barang";
+      document.getElementById("chart2Title").textContent = isMasuk
+        ? "Grafik Tren Pemasukan per Tanggal"
+        : "Grafik Tren Pengeluaran per Tanggal";
+      document.getElementById("listTitle").textContent = isMasuk ? "Rincian Barang Masuk" : "Rincian Barang Keluar";
+    }
+
+    function renderBarChart(items) {
+      const wrap = document.getElementById("barChart");
+      if (!items.length) {
+        wrap.innerHTML = '<div class="empty">Tidak ada data pada rentang tanggal ini.</div>';
+        return;
+      }
+      const maxVal = Math.max(...items.map(i => i.totalRp), 1);
+      wrap.innerHTML = items.slice(0, 10).map(item => {
+        const pct = Math.max(4, Math.round((item.totalRp / maxVal) * 100));
+        return `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">${item.deskripsi}</span>
+              <span class="bar-val">${formatRp(item.totalRp)}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderLineChart(daily, isMasuk) {
+      const wrap = document.getElementById("lineChartWrap");
+      if (!daily.length) {
+        wrap.innerHTML = '<div class="empty">Tidak ada rentang tanggal.</div>';
+        return;
+      }
+      const strokeColor = isMasuk ? "#047857" : "#c2410c";
+      const fillColor = isMasuk ? "rgba(16,185,129,0.14)" : "rgba(234,88,12,0.14)";
+      const w = Math.max(320, daily.length * 46);
+      const h = 175;
+      const padL = 16, padR = 16, padT = 22, padB = 34;
+      const maxVal = Math.max(...daily.map(d => d.totalRp), 1);
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const pts = daily.map((d, i) => {
+        const x = daily.length === 1 ? w / 2 : padL + (i / (daily.length - 1)) * plotW;
+        const y = padT + plotH - (d.totalRp / maxVal) * plotH;
+        const label = d.date.slice(8, 10) + "/" + d.date.slice(5, 7);
+        return { x, y, label, val: d.totalRp };
+      });
+
+      const linePath = pts.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(" ");
+      const areaPath = `${linePath} L ${pts[pts.length - 1].x} ${padT + plotH} L ${pts[0].x} ${padT + plotH} Z`;
+
+      const dots = pts.map(p => `
+        <circle cx="${p.x}" cy="${p.y}" r="4" fill="#fff" stroke="${strokeColor}" stroke-width="2.5"></circle>
+        <text x="${p.x}" y="${h - 12}" text-anchor="middle" font-size="10" fill="#64748b">${p.label}</text>
+      `).join("");
+
+      wrap.innerHTML = `
+        <svg class="line-chart" viewBox="0 0 ${w} ${h}">
+          <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#e2e8f0" stroke-width="1.5" />
+          <path d="${areaPath}" fill="${fillColor}" />
+          <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linejoin="round" />
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function renderItems(items) {
+      const list = document.getElementById("itemList");
+      if (!items.length) {
+        list.innerHTML = '<div class="empty">Tidak ada transaksi pada rentang tanggal yang dipilih.</div>';
+        return;
+      }
+      list.innerHTML = items.map(item => `
+        <div class="item-card">
+          <div class="item-top">
+            <div>
+              <div class="item-name">${item.deskripsi}</div>
+              <span class="item-plu">PLU: ${item.plu}</span>
+            </div>
+            <div class="item-qty">${Number(item.qty).toLocaleString("id-ID")} pcs</div>
+          </div>
+          <div class="item-bottom">
+            <span class="item-unit">@ ${formatRp(item.hargaSatuan)}</span>
+            <span class="item-total">${formatRp(item.totalRp)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function loadResume() {
+      const start = startDate.value;
+      const end = endDate.value;
+      const type = resumeType.value;
+
+      if (!start || !end || end < start) {
+        alert("Rentang tanggal tidak valid.");
+        return;
+      }
+
+      applyTheme(type);
+      loadingOverlay.classList.remove("hidden");
+
+      try {
+        const url = `${API_URL}?action=resume&type=${encodeURIComponent(type)}&start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}&t=${Date.now()}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const items = data.items || [];
+        const daily = data.daily || [];
+
+        const totalQty = items.reduce((s, i) => s + Number(i.qty || 0), 0);
+        const totalRp = items.reduce((s, i) => s + Number(i.totalRp || 0), 0);
+
+        document.getElementById("valTotalPlu").textContent = items.length + " PLU";
+        document.getElementById("valTotalQty").textContent = totalQty.toLocaleString("id-ID") + " Unit";
+        document.getElementById("valTotalRp").textContent = formatRp(totalRp);
+        document.getElementById("heroSub").textContent = `${start} s/d ${end} • Data Live`;
+
+        renderBarChart(items);
+        renderLineChart(daily, type === "masuk");
+        renderItems(items);
+
+        resultArea.style.display = "block";
+      } catch (err) {
+        alert("Gagal memuat data Resume dari Google Sheet. Pastikan Apps Script sudah di-Deploy versi baru.");
+      } finally {
+        loadingOverlay.classList.add("hidden");
+      }
+    }
+
+    resumeType.addEventListener("change", () => applyTheme(resumeType.value));
+    showBtn.addEventListener("click", loadResume);
+
+    applyTheme(resumeType.value);
+    loadResume();
+  </script>
+</body>
+</html>
