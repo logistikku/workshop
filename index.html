@@ -107,6 +107,13 @@
     .hero h1 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
     .hero p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
 
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .btn-sheet {
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -124,6 +131,13 @@
     }
 
     .btn-sheet:active { transform: scale(0.96); }
+
+    .btn-sheet.primary-link {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary-dark);
+      border-color: #fff;
+      font-weight: 700;
+    }
 
     .container { max-width: 920px; margin: -30px auto 0; padding: 0 14px; }
 
@@ -306,7 +320,10 @@
         <h1>Stok Cadangan OWNR</h1>
         <p>Monitoring Stok 2027 • Data Live Google Sheet</p>
       </div>
-      <a class="btn-sheet" href="https://docs.google.com/spreadsheets/d/1El5SxC2662wFL0OqMY19QIrG7p8a6bo8RnQloeUnUvQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a>
+      <div class="hero-actions">
+        <a class="btn-sheet primary-link" href="resume.html">📊 Resume</a>
+        <a class="btn-sheet" href="https://docs.google.com/spreadsheets/d/1El5SxC2662wFL0OqMY19QIrG7p8a6bo8RnQloeUnUvQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a>
+      </div>
     </div>
   </header>
 
